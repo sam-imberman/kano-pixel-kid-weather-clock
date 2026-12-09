@@ -29,13 +29,13 @@ info:
 
 backup:
 	@mkdir -p backup
-	$(ESPTOOL) -b 460800 read-flash 0 ALL $(BACKUP)
+	$(ESPTOOL) -b 230400 read-flash 0 ALL $(BACKUP)
 	shasum -a 256 $(BACKUP) | tee $(BACKUP).sha256
 
 flash:
 	@test -n "$(FIRMWARE)" || (echo "Put a MicroPython .bin in firmware/ first"; exit 1)
 	$(ESPTOOL) erase-flash
-	$(ESPTOOL) -b 460800 write-flash 0x1000 $(FIRMWARE)
+	$(ESPTOOL) -b 230400 write-flash 0x1000 $(FIRMWARE)
 
 deploy:
 	@test -f src/config.py || (echo "Copy src/config.example.py to src/config.py and fill it in"; exit 1)
@@ -51,4 +51,4 @@ run:
 	$(MPREMOTE) run $(F)
 
 restore-kano:
-	$(ESPTOOL) -b 460800 write-flash 0x0 $(BACKUP)
+	$(ESPTOOL) -b 230400 write-flash 0x0 $(BACKUP)
