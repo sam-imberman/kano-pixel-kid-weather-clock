@@ -4,3 +4,6 @@ firmware/
 src/config.py
 __pycache__/
 .DS_Store
+*~
+#*#
+.#*

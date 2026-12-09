@@ -13,12 +13,14 @@ MOON_MINUTES = 5
 BRIGHTNESS = 0.2
 NIGHT_BRIGHTNESS = 0.03
 
-# Temperature colours (degrees C):
-#   temp <= COLD_MAX        -> blue
-#   COLD_MAX < temp < HOT_MIN -> yellow
-#   temp >= HOT_MIN         -> red
-COLD_MAX = 2
-HOT_MIN = 20
+# Temperature colour gradient (degrees C), blending through the rainbow:
+#   COLD_TEMP and below -> deep blue
+#   0                   -> icy cyan
+#   MILD_TEMP           -> yellow  (in between: green)
+#   HOT_TEMP and above  -> red     (in between: orange)
+COLD_TEMP = -20
+MILD_TEMP = 10
+HOT_TEMP = 25
 
 # Montreal
 LATITUDE = 45.50

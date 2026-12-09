@@ -96,7 +96,7 @@ def draw_weather(wx, frame):
     icons.draw(icons.kind_for(wx.code, wx.is_day), 0, 0, frame)
 
     t = int(round(wx.temperature))
-    c = colors.temperature(t, config.COLD_MAX, config.HOT_MIN)
+    c = colors.temperature(t, config.COLD_TEMP, config.MILD_TEMP, config.HOT_TEMP)
     s = "%d°" % t
     region = 9  # columns 7..15
     if font.width(s) > region:

@@ -1,6 +1,3 @@
-BLUE = (40, 120, 255)
-YELLOW = (255, 200, 0)
-RED = (255, 30, 10)
 WHITE = (255, 255, 255)
 
 
@@ -25,9 +22,13 @@ def hsv(h, s, v=1.0):
     return (int((r + m) * 255), int((g + m) * 255), int((b + m) * 255))
 
 
-def temperature(t, cold_max, hot_min):
-    if t <= cold_max:
-        return BLUE
-    if t >= hot_min:
-        return RED
-    return YELLOW
+def temperature(t, cold, mild, hot):
+    """Colour for temperature t on a rainbow gradient:
+    deep blue at `cold`, icy cyan at 0 C, yellow at `mild`, red at `hot`."""
+    stops = ((cold, 230), (0, 190), (mild, 52), (hot, 0))  # (temp C, hue)
+    if t <= stops[0][0]:
+        return hsv(stops[0][1], 1.0)
+    for (t0, h0), (t1, h1) in zip(stops, stops[1:]):
+        if t <= t1:
+            return hsv(h0 + (h1 - h0) * (t - t0) / (t1 - t0), 1.0)
+    return hsv(stops[-1][1], 1.0)

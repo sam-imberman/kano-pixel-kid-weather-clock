@@ -136,8 +136,9 @@ clock.draw((2026, 12, 8, 19, 42, 10, 1, 342), 0)
 render("Clock 19:42")
 
 wx = types.SimpleNamespace(temperature=None, code=None, is_day=True)
-for temp, code, day in [(-17.6, 71, True), (-4, 0, False), (9.6, 2, True),
-                        (24.2, 61, True), (31, 95, True), (4, 45, True), (None, None, True)]:
+for temp, code, day in [(-27, 0, False), (-20, 71, True), (-9.6, 3, True), (-4, 0, False),
+                        (0, 45, True), (4, 61, True), (9.6, 2, True), (18, 0, True),
+                        (24.2, 61, True), (31, 95, True), (None, None, True)]:
     wx.temperature, wx.code, wx.is_day = temp, code, day
     pk.clear()
     modes.draw_weather(wx, 0)

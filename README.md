@@ -5,10 +5,9 @@ MicroPython firmware for a Kano Pixel Kit (ESP32 with a 16×8 RGB LED matrix):
 - **Dial turned left:** 24-hour clock.
   - Joystick ←/→ changes the hue, ↑/↓ changes the saturation, and a click resets the colour to white.
   - The colour choice survives power-off.
-- **Dial turned right:** current Montreal weather. An animated icon sits beside the temperature in °C:
-  - blue when it's cold (≤ `COLD_MAX`)
-  - yellow in the middle range
-  - red when it's hot (≥ `HOT_MIN`)
+- **Dial turned right:** current Montreal weather. An animated icon sits beside the temperature in °C,
+  on a colour gradient: deep blue at -20 °C, icy cyan at 0 °C, green, yellow
+  at 10 °C, then orange to red at 25 °C (`COLD_TEMP` / `MILD_TEMP` / `HOT_TEMP`)
 - **Bedtime:** at `BEDTIME` a moon and stars animation plays for `MOON_MINUTES`. After that the display dims to `NIGHT_BRIGHTNESS` until `WAKE_TIME`.
 - A tiny red dot in the top-right corner means there's no WiFi.
 
