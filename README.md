@@ -32,6 +32,10 @@ make flash
 
 To go back to the stock Kano firmware: `make restore-kano`.
 
+An off-machine copy of the backup is kept at `smb://files/backups/sami/kano-pixel/`.
+Check it with `shasum -a 256 -c kano-original-firmware.bin.sha256`. The dump includes
+the WiFi credentials the Kano firmware had saved, so keep it private.
+
 ## Day-to-day
 
 ```sh

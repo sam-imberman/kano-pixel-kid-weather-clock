@@ -30,7 +30,7 @@ info:
 backup:
 	@mkdir -p backup
 	$(ESPTOOL) -b 230400 read-flash 0 ALL $(BACKUP)
-	shasum -a 256 $(BACKUP) | tee $(BACKUP).sha256
+	cd backup && shasum -a 256 $(notdir $(BACKUP)) | tee $(notdir $(BACKUP)).sha256
 
 flash:
 	@test -n "$(FIRMWARE)" || (echo "Put a MicroPython .bin in firmware/ first"; exit 1)
